@@ -1,15 +1,14 @@
-const express=require('express')
-const app=express()
-const connection=require('./db')
-const cors=require('cors')
-app.use(cors())
-require("dotenv").config()
-app.use(express.json())
-app.get('/',(req,res)=>{
-    res.send({"msg":"This is the home page for testinf the server"})
-})
-app.listen(4500,async()=>{
-    await connection
-    console.log("App connected to atlas")
-    console.log("App running on port 4500")
-})
+const mongoose = require('mongoose');
+
+async function connectDB() {
+  const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+  if (!mongoUri) {
+    throw new Error('MONGODB_URI (or MONGO_URI) is not defined in environment variables');
+  }
+
+  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
+  console.log('Connected to MongoDB');
+}
+
+module.exports = { connectDB };
